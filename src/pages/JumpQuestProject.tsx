@@ -56,7 +56,7 @@ const JumpQuestProject: React.FC = () => {
             <h3 className="text-2xl font-semibold pt-4">Links</h3>
             <div className="flex flex-col space-y-2">
               <Button asChild>
-                <a href="/JumpQuest.zip" download="JumpQuest.zip">
+                <a href="https://github.com/ernie-cledera/jumpquest-download/releases/download/v1.0.0/JumpQuest.zip" target="_blank" rel="noopener noreferrer">
                   <Download className="h-4 w-4 mr-2" /> Download Game
                 </a>
               </Button>
