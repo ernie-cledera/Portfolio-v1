@@ -40,7 +40,7 @@ export interface Project {
   technologies: string[];
   githubLink?: string;
   liveLink?: string;
-  externalLink?: string; // Added externalLink field
+  externalLink?: string; 
 }
 
 export interface WorkstationItem {
@@ -67,7 +67,7 @@ export const experienceData: Experience[] = [
   {
     id: "avatone",
     title: "Avatone Technologies Inc.",
-    subtitle: "Community Manager",
+    subtitle: "QA Tester / Community Manager",
     date: "2026 - Present",
     responsibilities: [
       "Manages the user community and social media presence for Avatone.",
@@ -293,7 +293,7 @@ export const projectsData: Project[] = [
     technologies: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Laravel", "Filament"],
     githubLink: "https://github.com/ernie-cledera/E-CCC",
     liveLink: "/projects/e-ccc",
-    externalLink: "https://eccc.cledera.dev/", // Added externalLink for E-CCC
+    externalLink: "https://eccc.cledera.dev/", 
   },
   {
     id: 3,
@@ -327,7 +327,7 @@ export const projectsData: Project[] = [
     image: "/GyozaraaapRMS.jpg",
     technologies: ["Flutter", "Dart", "Riverpod", "Supabase", "PostgreSQL"],
     liveLink: "/projects/gyozaraaap-naga-rms",
-    externalLink: "https://gyozaraaap.cledera.dev", // Added externalLink for Gyozaraaap
+    externalLink: "https://gyozaraaap.cledera.dev", 
   },
 ];
 
