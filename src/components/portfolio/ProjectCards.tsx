@@ -1,21 +1,21 @@
 import React from "react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Info } from "lucide-react";
+import { Info, Link as LinkIcon } from "lucide-react";
 import { projectsData } from "@/data/portfolioData";
 import { Link } from "react-router-dom";
-import TiltedCard from "@/components/animations/TiltedCard"; // Import the new TiltedCard component
-import { useDarkVeil } from "@/components/layout/DarkVeilProvider"; // Import useDarkVeil
+import TiltedCard from "@/components/animations/TiltedCard"; 
+import { useDarkVeil } from "@/components/layout/DarkVeilProvider"; 
 
 const ProjectCards: React.FC = () => {
-  const { isDarkVeilActive } = useDarkVeil(); // Use DarkVeil hook
+  const { isDarkVeilActive } = useDarkVeil(); 
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {projectsData.map((project) => (
-        <TiltedCard key={project.id} className="h-full"> {/* Wrap each card with TiltedCard */}
+        <TiltedCard key={project.id} className="h-full"> 
           <Card 
-            className={`flex flex-col h-full transition-all duration-300 ease-in-out hover:shadow-lg hover:border-primary ${isDarkVeilActive ? 'border border-primary/20 backdrop-blur-md' : ''}`} // Added conditional blur
+            className={`flex flex-col h-full transition-all duration-300 ease-in-out hover:shadow-lg hover:border-primary ${isDarkVeilActive ? 'border border-primary/20 backdrop-blur-md' : ''}`}
           >
             <img
               src={project.image}
@@ -24,7 +24,7 @@ const ProjectCards: React.FC = () => {
             />
             <CardHeader>
               <CardTitle>{project.title}</CardTitle>
-              <CardDescription>{project.description}</CardDescription>
+              <CardDescription className="line-clamp-2">{project.description}</CardDescription>
             </CardHeader>
             <CardContent className="flex-grow">
               <div className="flex flex-wrap gap-2 mb-4">
@@ -39,17 +39,24 @@ const ProjectCards: React.FC = () => {
               </div>
             </CardContent>
             <CardFooter className="flex justify-end gap-2">
+              {project.externalLink && (
+                <Button asChild size="sm" variant="outline">
+                  <a href={project.externalLink} target="_blank" rel="noopener noreferrer">
+                    <LinkIcon className="h-4 w-4 mr-2" /> Visit
+                  </a>
+                </Button>
+              )}
               {project.liveLink && (
                 project.liveLink.startsWith('/') ? (
                   <Button asChild size="sm">
                     <Link to={project.liveLink}>
-                      <Info className="h-4 w-4 mr-2" /> View Details
+                      <Info className="h-4 w-4 mr-2" /> Details
                     </Link>
                   </Button>
                 ) : (
                   <Button asChild size="sm">
                     <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
-                      <Info className="h-4 w-4 mr-2" /> View Details
+                      <Info className="h-4 w-4 mr-2" /> Details
                     </a>
                   </Button>
                 )

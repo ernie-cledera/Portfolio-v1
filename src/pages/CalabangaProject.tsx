@@ -4,7 +4,7 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Github, ArrowLeft, Download, BookOpen } from "lucide-react";
+import { Github, ArrowLeft, Download, BookOpen, Link as LinkIcon } from "lucide-react";
 import { projectsData } from "@/data/portfolioData";
 import { useDarkVeil } from "@/components/layout/DarkVeilProvider";
 import SEO from "@/components/layout/SEO";
@@ -62,6 +62,13 @@ const CalabangaProject: React.FC = () => {
             
             <h3 className="text-2xl font-semibold pt-4">Links</h3>
             <div className="flex flex-col space-y-2">
+              {project.externalLink && (
+                <Button asChild>
+                  <a href={project.externalLink} target="_blank" rel="noopener noreferrer">
+                    <LinkIcon className="h-4 w-4 mr-2" /> Visit Website
+                  </a>
+                </Button>
+              )}
               {project.githubLink && (
                 <Button asChild variant="outline">
                   <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
@@ -74,7 +81,7 @@ const CalabangaProject: React.FC = () => {
                   <BookOpen className="h-4 w-4 mr-2" /> View Publication
                 </a>
               </Button>
-              <Button asChild>
+              <Button asChild variant="outline">
                 <a href="/E-CCC-Manuscript.pdf" download="E-CCC-Manuscript.pdf">
                   <Download className="h-4 w-4 mr-2" /> Download Manuscript
                 </a>
