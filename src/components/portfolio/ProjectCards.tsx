@@ -1,7 +1,7 @@
 import React from "react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Info, Link as LinkIcon } from "lucide-react";
+import { Info } from "lucide-react";
 import { projectsData } from "@/data/portfolioData";
 import { Link } from "react-router-dom";
 import TiltedCard from "@/components/animations/TiltedCard"; 
@@ -39,13 +39,6 @@ const ProjectCards: React.FC = () => {
               </div>
             </CardContent>
             <CardFooter className="flex justify-end gap-2">
-              {project.externalLink && (
-                <Button asChild size="sm" variant="outline">
-                  <a href={project.externalLink} target="_blank" rel="noopener noreferrer">
-                    <LinkIcon className="h-4 w-4 mr-2" /> Visit
-                  </a>
-                </Button>
-              )}
               {project.liveLink && (
                 project.liveLink.startsWith('/') ? (
                   <Button asChild size="sm">
